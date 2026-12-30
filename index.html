@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Działania pisemne krok po kroku</title>
+<meta name="claude:search" content="Interaktywny przewodnik po dodawaniu, odejmowaniu, mnożeniu i dzieleniu pisemnym dla klasy 4. Każdy wariant pokazany jest w kratkach, po jednym kroku, z zadaniami do samodzielnego rozwiązania i trikami rachunkowymi.">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d2433;--mut:#667085;--line:#e5e2da;--a:#168a5b;--hl:#ffe58a}
+@media(prefers-color-scheme:dark){:root{--bg:#14171f;--card:#1d212c;--ink:#eef0f5;--mut:#9aa3b5;--line:#313747;--hl:#6b5a12}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Lexend,system-ui,sans-serif}
+h1,h2,h3{font-weight:700;line-height:1.25;margin:0 0 .4em}b,strong{font-weight:600}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:.5em 1em}
+button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 80px}
+header h1{font-size:clamp(1.6rem,4.5vw,2.3rem)}header p{color:var(--mut);margin:0}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 10px}
+nav button{padding:14px 6px;font-weight:600;border-radius:16px}
+nav button i{display:block;font-style:normal;font-size:2rem;line-height:1.1;color:var(--c)}
+nav button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}nav button[aria-pressed=true] i{color:#fff}
+.more{display:flex;gap:8px;justify-content:flex-end}.more button{font-size:.85rem}.more button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chips button{font-size:.9rem;border-radius:99px}.chips button[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:16px}
+.rule{border-left:4px solid var(--a);padding-left:12px;margin:0 0 4px}
+.badge{display:inline-block;font-size:.75rem;border:1px solid var(--line);border-radius:99px;padding:0 10px;color:var(--mut);margin-left:8px;font-weight:400;vertical-align:middle}
+.stage{display:flex;flex-direction:column;align-items:center}
+.scroll{max-width:100%;overflow-x:auto;padding:8px}
+.grid{display:grid;--s:clamp(30px,8.6vw,52px);grid-auto-rows:var(--s);font-weight:600;font-size:calc(var(--s)*.58);font-variant-numeric:tabular-nums}
+.cell{position:relative;width:var(--s);display:flex;align-items:center;justify-content:center;border:1px solid var(--line);margin:0 -1px -1px 0}
+.cell.sm{font-size:.62em;color:var(--a);align-items:flex-end;padding-bottom:3px}
+.cell.ghost{color:var(--mut)}.cell.op{color:var(--a)}
+.cell.hl{background:var(--hl)}.cell.new{animation:pop .45s}
+.cell.ln{border-bottom:3px solid var(--ink)}
+.cell.st::after{content:"";position:absolute;width:75%;height:3px;background:#e0483f;transform:rotate(-55deg)}
+.cell .cm{position:absolute;right:-5px;bottom:0;z-index:2;color:var(--a);font-size:1.15em}
+@keyframes pop{from{transform:scale(1.7);opacity:0}}
+.tag{font-size:.8rem;font-weight:600;color:#fff;background:var(--a);border-radius:99px;padding:2px 12px;margin-top:14px}
+.say{font-size:1.15rem;text-align:center;min-height:5.2em;max-width:36em;margin:10px 0}
+.bar{height:8px;background:var(--line);border-radius:9px;width:100%;overflow:hidden;margin-bottom:14px}.bar span{display:block;height:100%;background:var(--a);transition:width .3s}
+.ctr{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.big{font-size:1.15rem;font-weight:600;padding:.6em 1.8em;background:var(--a);border-color:var(--a);color:#fff}
+.big:disabled,.ctr button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.5em .8em;width:8.5em;font-weight:600}
+.task{font-size:2rem;font-weight:700;margin:4px 0 12px}.msg{min-height:1.6em;margin:10px 0 0;font-weight:600}
+.expr{font-size:clamp(1.7rem,7vw,2.8rem);font-weight:700;text-align:center;margin:14px 0}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.tips .card{margin:0}
+.tips h3{font-size:1.05rem}.ex{font-weight:600;background:var(--bg);border-radius:10px;padding:8px 12px;margin:8px 0 0}
+table{border-collapse:collapse;margin:auto;font-variant-numeric:tabular-nums}td{border:1px solid var(--line);width:clamp(27px,8vw,44px);height:36px;text-align:center;font-size:.85rem}
+td.h{font-weight:700;color:var(--a);cursor:pointer}td.on{background:var(--hl)}
+@media(max-width:520px){nav button{font-size:.72rem}.card{padding:16px 12px}}
+</style>
+<div class="wrap">
+<header><h1>Działania pisemne, krok po kroku</h1><p>Wybierz działanie, potem przykład. Klikaj <b>Dalej</b> i rób jedną małą rzecz naraz.</p></header>
+<nav id="nav"></nav>
+<div class="more" id="more"></div>
+<main id="main"></main>
+</div>
+<script>
+const PL=['jedności','dziesiątki','setki','tysiące','dziesiątki tysięcy','setki tysięcy','miliony','dziesiątki milionów','setki milionów'];
+const PLD=['części dziesiąte','części setne','części tysięczne','części dziesięciotysięczne','części stutysięczne','części milionowe'];
+const DO=['jedności','dziesiątek','setek','tysięcy','dziesiątek tysięcy','setek tysięcy','milionów','dziesiątek milionów'];
+const place=(p,d)=>p<d?PLD[d-p-1]:PL[p-d];
+const placeDo=(p,d)=>p<d?PLD[d-p-1].replace('części','części'):DO[p-d];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function parse(s){s=String(s).replace(/\s/g,'').replace('.',',');if(!/^\d{1,6}(,\d{1,3})?$/.test(s))return null;const [i,f='']=s.split(',');const int=String(Number(i));return{int,f,dec:f.length,v:Number(int+f),s:int+(f?','+f:'')}}
+function fmt(v,dec){let s=String(v).padStart(dec+1,'0');return dec?s.slice(0,-dec)+','+s.slice(-dec):s}
+function trim(s){return s.includes(',')?s.replace(/0+$/,'').replace(/,$/,''):s}
+
+function Sheet(){const steps=[];return{steps,step(say,o={}){steps.push({say,add:o.add||[],hl:o.hl||[],strike:o.strike||[],lines:o.lines||[],tag:o.tag||''})}}}
+const C=(r,c,t,x={})=>({r,c,t:String(t),...x});
+// cyfry liczby: ostatnia w kolumnie `end`
+function num(r,str,end=0,x={}){const d=str.replace(',','');const dec=str.includes(',')?str.length-str.indexOf(',')-1:0;return [...d].map((ch,i)=>C(r,end-(d.length-1-i),ch,{...x,comma:dec>0&&i===d.length-1-dec}))}
+
+function add(list){
+ const P=list.map(parse),dec=Math.max(...P.map(p=>p.dec)),n=P.length,S=Sheet();
+ const D=P.map(p=>p.int+p.f.padEnd(dec,'0')),w=Math.max(...D.map(d=>d.length));
+ const vals=P.map(p=>p.v*10**(dec-p.dec)),total=vals.reduce((a,b)=>a+b,0);
+ let cells=[];P.forEach((p,i)=>cells.push(...num(i+1,p.s,-(dec-p.dec))));
+ const left=-w;cells.push(C(n,left,'+',{op:1}));
+ S.step(dec?'Zapisuję liczby jedna pod drugą tak, żeby PRZECINEK był pod PRZECINKIEM.':'Zapisuję liczby jedna pod drugą: jedności pod jednościami, dziesiątki pod dziesiątkami. Równam do PRAWEJ strony.',{add:cells,lines:[{r:n,c1:left,c2:0}],tag:'Zapisz'});
+ const pad=[];P.forEach((p,i)=>{for(let k=p.dec;k<dec;k++)pad.push(C(i+1,-(dec-1-k),0,{ghost:1,comma:p.dec===0&&k===0?false:false}));if(p.dec===0&&dec){pad.push(C(i+1,-dec,p.int.slice(-1),{comma:true}))}});
+ if(pad.length)S.step('Puste miejsca po przecinku uzupełniam zerami. Liczba się od tego nie zmienia.',{add:pad,tag:'Zapisz'});
+ let carry=0;const len=String(total).padStart(dec+1,'0').length;
+ for(let p=0;p<w;p++){
+  const ds=D.map(d=>d[d.length-1-p]).filter(x=>x!==undefined).map(Number);
+  const s=ds.reduce((a,b)=>a+b,0)+carry,last=p===w-1;
+  const eq=[...ds,...(carry?[carry]:[])].join(' + ')+(ds.length+(carry?1:0)>1?' = '+s:'');
+  let say=`${cap(place(p,dec))}: ${eq}${carry?' (pamiętam o przeniesionej '+carry+')':''}. `;
+  const a=[];
+  if(last){say+=`To ostatnia kolumna, więc piszę całe ${s}.`;num(n+1,String(s),-p).forEach(c=>a.push(c))}
+  else if(s>9){say+=`Piszę ${s%10} pod kreską, a ${Math.floor(s/10)} przenoszę do następnej kolumny (piszę małą cyfrę na górze).`;a.push(C(n+1,-p,s%10),C(0,-p-1,Math.floor(s/10),{small:1}))}
+  else{say+=`Piszę ${s} pod kreską.`;a.push(C(n+1,-p,s))}
+  S.step(say,{add:a,hl:[-p],tag:'Dodaj'});carry=Math.floor(s/10);
+ }
+ if(dec)S.step('Stawiam przecinek w wyniku dokładnie pod przecinkami.',{add:[C(n+1,-dec,String(total).padStart(dec+1,'0').slice(-dec-1,-dec),{comma:true})],hl:[-dec],tag:'Przecinek'});
+ S.answer=fmt(total,dec);S.step(`Gotowe! ${P.map(p=>p.s).join(' + ')} = ${S.answer}`,{tag:'Wynik'});return S;
+}
+
+function sub(a,b){
+ const A=parse(a),B=parse(b),dec=Math.max(A.dec,B.dec),S=Sheet();
+ const av=A.v*10**(dec-A.dec),bv=B.v*10**(dec-B.dec);if(av<bv)return null;
+ const da=A.int+A.f.padEnd(dec,'0'),db=B.int+B.f.padEnd(dec,'0'),w=da.length;
+ let cells=[...num(1,A.s,-(dec-A.dec)),...num(2,B.s,-(dec-B.dec)),C(2,-w,'−',{op:1})];
+ S.step(dec?'Zapisuję liczby tak, żeby przecinek był pod przecinkiem. Większa liczba na górze.':'Większą liczbę piszę na górze, mniejszą pod nią. Równam do prawej strony.',{add:cells,lines:[{r:2,c1:-w,c2:0}],tag:'Zapisz'});
+ const pad=[];[[1,A],[2,B]].forEach(([r,p])=>{for(let k=p.dec;k<dec;k++)pad.push(C(r,-(dec-1-k),0,{ghost:1}));if(!p.dec&&dec)pad.push(C(r,-dec,p.int.slice(-1),{comma:true}))});
+ if(pad.length)S.step('Puste miejsca po przecinku uzupełniam zerami.',{add:pad,tag:'Zapisz'});
+ const cur=[...da].reverse().map(Number),low=[...db].reverse().map(Number);
+ const res=String(av-bv).padStart(dec+1,'0');
+ for(let p=0;p<w;p++){
+  const y=low[p]||0;
+  if(cur[p]<y){
+   let q=p+1;while(cur[q]===0)q++;
+   const why=`${cap(place(p,dec))}: od ${cur[p]} nie mogę odjąć ${y}. `;
+   let first=true;
+   for(let j=q;j>p;j--){
+    cur[j]--;cur[j-1]+=10;
+    S.step((first?why:'')+(first&&q>p+1?'W kolumnie obok jest 0, więc idę po pożyczkę dalej w lewo. ':'')+`Pożyczam 1 z kolumny „${place(j,dec)}”: zostaje tam ${cur[j]}, a w kolumnie obok robi się ${cur[j-1]}.`,{add:[C(0,-j,cur[j],{small:1}),C(0,-(j-1),cur[j-1],{small:1})],strike:[[1,-j],[1,-(j-1)]],hl:[-j,-(j-1)],tag:'Pożycz'});
+    first=false;
+   }
+  }
+  const d=cur[p]-y,need=p<res.length;
+  S.step(`${cap(place(p,dec))}: ${cur[p]}${p<db.length?' − '+y+' = '+d:''}. ${need?(p<db.length?'Piszę '+d+' pod kreską.':'Nie ma czego odejmować, przepisuję '+d+'.'):'Zera na początku liczby nie piszę.'}`,{add:need?[C(3,-p,d)]:[],hl:[-p],tag:'Odejmij'});
+ }
+ if(dec)S.step('Stawiam przecinek w wyniku pod przecinkami.',{add:[C(3,-dec,res[res.length-dec-1],{comma:true})],hl:[-dec],tag:'Przecinek'});
+ S.answer=fmt(av-bv,dec);
+ S.step(`Gotowe! Wynik to ${S.answer}. Sprawdzam dodawaniem: ${S.answer} + ${B.s} = ${A.s} ✔`,{tag:'Sprawdź'});return S;
+}
+
+// mnożenie cyfr a przez jedną cyfrę m; zapis w wierszu r, przesunięty o sh
+function mulRow(S,a,m,r,sh){
+ let carry=0;const n=a.length;
+ const clear=[];for(let k=0;k<=n;k++)clear.push(C(0,-k,''));
+ for(let i=0;i<n;i++){
+  const x=Number(a[n-1-i]),pr=x*m+carry,last=i===n-1,add=i===0?[...clear]:[];
+  let say=`${m} · ${x} = ${x*m}`+(carry?`, dodaję przeniesione ${carry}: ${pr}`:'')+'. ';
+  if(last){say+=`To ostatnia cyfra, więc piszę całe ${pr}.`;num(r,String(pr),-(sh+i)).forEach(c=>add.push(c))}
+  else if(pr>9){say+=`Piszę ${pr%10}, a ${Math.floor(pr/10)} przenoszę (mała cyfra na górze).`;add.push(C(r,-(sh+i),pr%10),C(0,-(i+1),Math.floor(pr/10),{small:1}))}
+  else{say+=`Piszę ${pr}.`;add.push(C(r,-(sh+i),pr))}
+  S.step(say,{add,hl:[-i],tag:'Pomnóż'});carry=Math.floor(pr/10);
+ }
+}
+
+function mul(a,b){
+ const A=parse(a),B=parse(b),S=Sheet(),dec=A.dec+B.dec;
+ const da=String(A.v),db=String(B.v),total=A.v*B.v;
+ if(!A.v||!B.v){S.answer='0';S.step(`${A.s} · ${B.s}: jeśli mnożymy przez zero, wynik to zawsze 0.`,{add:[...num(1,A.s),...num(2,B.s),...num(3,'0'),C(2,-Math.max(da.length,db.length),'·',{op:1})],lines:[{r:2,c1:-Math.max(da.length,db.length),c2:0}],tag:'Wynik'});return S}
+ const w=Math.max(da.length,db.length),multi=db.length>1;
+ const lw=Math.max(String(total).length,w+1,dec+1);
+ S.step(dec?'Zapisuję liczby i równam do PRAWEJ strony. Na razie NIE patrzę na przecinki.':'Zapisuję liczby jedna pod drugą i równam do prawej strony.',{add:[...num(1,A.s),...num(2,B.s),C(2,-w,'·',{op:1})],lines:[{r:2,c1:-w,c2:0}],tag:'Zapisz'});
+ if(!multi)mulRow(S,da,Number(db),3,0);
+ else{
+  const rows=[];let r=4;
+  for(let j=0;j<db.length;j++){
+   const m=Number(db[db.length-1-j]);
+   if(!m){S.step(`Kolejna cyfra to 0. Zero razy cokolwiek to 0, więc pomijam ten wiersz. Następny zaczynam o jedno miejsce dalej w lewo.`,{hl:[-j],tag:'Pomnóż'});continue}
+   S.step(`Teraz mnożę ${da} przez cyfrę ${m} (${place(j,0)}). ${j?'Wynik zaczynam pisać pod tą cyfrą, czyli przesuwam w lewo o '+j+'.':'Wynik zaczynam pisać od prawej strony.'}`,{hl:[-j],tag:'Przygotuj'});
+   mulRow(S,da,m,r,j);rows.push({r,v:A.v*m*10**j,sh:j});r++;
+  }
+  if(rows.length===1&&rows[0].sh){const x=rows[0];S.step(`Puste miejsca po prawej stronie (${x.sh}) uzupełniam zerami.`,{add:Array.from({length:x.sh},(_,k)=>C(x.r,-k,0)),hl:Array.from({length:x.sh},(_,k)=>-k),tag:'Zera'})}
+  if(rows.length>1){
+   const end=r-1,res=r;
+   S.step('Rysuję kreskę i dodaję zapisane wiersze, kolumna po kolumnie.',{add:[C(end,-lw,'+',{op:1}),...Array.from({length:da.length+1},(_,k)=>C(0,-k,''))],lines:[{r:end,c1:-lw,c2:0}],tag:'Dodaj'});
+   let carry=0;const L=String(total).length;
+   for(let p=0;p<L;p++){
+    const ds=rows.map(x=>{const s=String(x.v);return p>=x.sh&&p<s.length?Number(s[s.length-1-p]):null}).filter(x=>x!==null);
+    const s=ds.reduce((u,v)=>u+v,0)+carry,last=p===L-1;
+    const eq=[...ds,...(carry?[carry]:[])].join(' + ');
+    const add=last?num(res,String(s),-p):[C(res,-p,s%10)];
+    if(!last&&s>9)add.push(C(3,-p-1,Math.floor(s/10),{small:1}));
+    S.step(`${eq}${eq.includes('+')?' = '+s:''}. ${last?'Piszę '+s+'.':s>9?'Piszę '+s%10+', '+Math.floor(s/10)+' przenoszę.':'Piszę '+s+'.'}`,{add,hl:[-p],tag:'Dodaj'});carry=Math.floor(s/10);
+   }
+  }
+ }
+ const resRow=Math.max(...S.steps.flatMap(s=>s.add.map(c=>c.r)));
+ if(dec){
+  const s=String(total).padStart(dec+1,'0');
+  const add=num(resRow,fmt(total,dec),0);
+  S.step(`Liczę cyfry po przecinku: w ${A.s} jest ${A.dec}, w ${B.s} jest ${B.dec}, razem ${dec}. W wyniku odliczam od prawej ${dec} ${dec===1?'cyfrę':'cyfry'} i stawiam przecinek.${s.length>String(total).length?' Brakuje cyfr, więc dopisuję zera z przodu.':''}`,{add,hl:Array.from({length:dec},(_,k)=>-k),tag:'Przecinek'});
+ }
+ S.answer=trim(fmt(total,dec));
+ S.step(`Gotowe! ${A.s} · ${B.s} = ${S.answer}`,{tag:'Wynik'});return S;
+}
+
+// mnożenie liczb zakończonych zerami
+function mulZeros(a,b){
+ const A=parse(a),B=parse(b);if(A.dec||B.dec||!A.v||!B.v)return mul(a,b);
+ const za=A.int.match(/0*$/)[0].length,zb=B.int.match(/0*$/)[0].length;
+ const ca=A.int.slice(0,A.int.length-za),cb=B.int.slice(0,B.int.length-zb);
+ if(!(za+zb))return mul(a,b);
+ if(cb.length>1)return mul(a,b);
+ const S=Sheet(),w=Math.max(ca.length,cb.length);
+ S.step('Zapisuję liczby tak, żeby zera na końcu „wystawały” w prawo.',{add:[...num(1,A.int,za),...num(2,B.int,zb),C(2,-w,'·',{op:1})],lines:[{r:2,c1:-w,c2:Math.max(za,zb)}],tag:'Zapisz'});
+ S.step(`Na chwilę zapominam o zerach. Mnożę tylko ${ca} · ${cb}.`,{tag:'Przygotuj'});
+ mulRow(S,ca,Number(cb),3,0);
+ S.step(`Teraz dopisuję wszystkie zera: było ich ${za} + ${zb} = ${za+zb}.`,{add:Array.from({length:za+zb},(_,k)=>C(3,k+1,0)),hl:Array.from({length:za+zb},(_,k)=>k+1),tag:'Zera'});
+ S.answer=String(A.v*B.v);S.step(`Gotowe! ${A.s} · ${B.s} = ${S.answer}`,{tag:'Wynik'});return S;
+}
+
+function div(a,b){
+ let A=parse(a),B=parse(b);if(!A||!B||!B.v)return null;
+ const S=Sheet(),origA=A.s,origB=B.s;let shifted=null;
+ if(B.dec){const k=B.dec;const av=A.v*10**Math.max(0,k-A.dec),ad=Math.max(0,A.dec-k);shifted=k;A=parse(fmt(av,ad));B=parse(String(B.v));if(!A)return null}
+ const d=B.v;if(d>99)return null;
+ const digits=A.int+A.f,n=digits.length,intEnd=A.int.length-1;
+ if(A.dec&&A.v%d)return null;
+ let cells=[...num(1,A.s,n-1),C(1,n,':',{op:1}),...[...B.s].map((ch,i)=>C(1,n+1+i,ch))];
+ if(shifted)S.step(`Nie dzielimy przez ułamek. W OBU liczbach przesuwam przecinek o ${shifted} w prawo: ${origA} : ${origB} = ${A.s} : ${B.s}. Wynik będzie taki sam.`,{tag:'Przecinek'});
+ S.step(`Zapisuję działanie ${A.s} : ${B.s}. Nad liczbą rysuję kreskę. Tam będzie wynik.`,{add:cells,lines:[{r:0,c1:0,c2:n-1}],tag:'Zapisz'});
+ let cur=0,started=false,row=1,q='';
+ for(let i=0;i<n;i++){
+  cur=cur*10+Number(digits[i]);
+  if(!started&&cur<d&&i<intEnd){S.step(`${cur} : ${d} – nie da się, bo ${cur} jest mniejsze od ${d}. Biorę też następną cyfrę.`,{hl:Array.from({length:i+2},(_,k)=>k),tag:'Podziel'});continue}
+  started=true;
+  const t=Math.floor(cur/d),comma=A.dec&&i===intEnd;
+  q+=t;if(comma)q+=',';
+  S.step(`Ile razy ${d} mieści się w ${cur}? ${t===0?'Ani razu – piszę w wyniku 0 (nie wolno tego pominąć!).':t+' (bo '+t+' · '+d+' = '+t*d+'). Piszę '+t+' nad kreską.'}`,{add:[C(0,i,t)],hl:[i],tag:'Podziel'});
+  if(comma)S.step('Dochodzę do przecinka w dzielonej liczbie, więc stawiam przecinek też w wyniku.',{add:[C(0,i,t,{comma:true})],hl:[i],tag:'Przecinek'});
+  if(t>0){
+   const pr=String(t*d),p=row+1,rr=row+2,left=i-Math.max(pr.length,String(cur).length)+1;
+   S.step(`Mnożę: ${t} · ${d} = ${pr}. Piszę ${pr} pod spodem.`,{add:[...num(p,pr,i),C(p,i-pr.length,'−',{op:1})],tag:'Pomnóż'});
+   const rem=cur-t*d;
+   S.step(`Odejmuję: ${cur} − ${pr} = ${rem}.${rem>=d?'':' Reszta jest mniejsza od '+d+' – dobrze!'}`,{add:num(rr,String(rem),i),lines:[{r:p,c1:Math.max(0,left),c2:i}],tag:'Odejmij'});
+   cur=rem;row=rr;
+  }
+  if(i<n-1){S.step(`Spisuję z góry następną cyfrę: ${digits[i+1]}. Mam teraz ${cur*10+Number(digits[i+1])}.`,{add:[C(row,i+1,digits[i+1])],hl:[i+1],tag:'Spisz'})}
+ }
+ const qs=q.replace(/^0+(?=\d)/,'');
+ S.answer=trim(qs);S.rem=cur;
+ const tail=cur?` reszta ${cur}`:'';
+ if(cur)S.step(`Nie ma już cyfr do spisania. Zostało ${cur} – to RESZTA. Dopisuję „r. ${cur}” przy wyniku.`,{add:[C(0,n,'r.',{small:1}),C(0,n+1,cur)],tag:'Reszta'});
+ S.step(`Gotowe! ${origA} : ${origB} = ${S.answer}${tail}. Sprawdzam mnożeniem: ${S.answer} · ${origB}${cur?' + '+cur:''} = ${origA} ✔`,{tag:'Sprawdź'});
+ return S;
+}
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const D=(a,b,d)=>fmt(R(a,b),d);
+// rysuje cyfry z warunkiem na jedną kolumnę
+const digs=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const noCarry=()=>{const a=[R(1,4),R(0,5),R(0,5)],b=a.map((x,i)=>R(i?0:1,9-x));return [a.join(''),b.join('')]};
+
+const OPS={
+dodawanie:{n:'Dodawanie',s:'+',c:'#168a5b',v:[
+ {n:'Bez przenoszenia',r:'Dodaję od PRAWEJ: najpierw jedności, potem dziesiątki, potem setki.',ex:['243','514'],g:noCarry},
+ {n:'Z przenoszeniem',r:'Gdy w kolumnie wyjdzie 10 lub więcej: piszę jedności, a dziesiątkę przenoszę w lewo.',ex:['478','356'],g:()=>{let a,b;do{a=''+R(150,899);b=''+R(150,899)}while(+a[2]+ +b[2]<10);return[a,b]}},
+ {n:'Różna liczba cyfr',r:'Krótszą liczbę przysuwam do PRAWEJ. Jedności muszą być pod jednościami.',ex:['2507','68'],g:()=>[''+R(1000,8999),''+R(12,99)]},
+ {n:'Łańcuch przeniesień',r:'Czasem przenoszę kilka razy z rzędu. Spokojnie, kolumna po kolumnie.',ex:['1996','7'],g:()=>[''+(R(1,8)*1000+990+R(3,9)),''+R(7,9)]},
+ {n:'Trzy liczby',r:'Tak samo jak przy dwóch. Tip: szukaj par, które dają 10.',ex:['348','276','159'],g:()=>[''+R(100,599),''+R(100,599),''+R(100,599)]},
+ {n:'Z przecinkiem',r:'PRZECINEK pod PRZECINKIEM. Puste miejsca uzupełniam zerami.',ex:['12,5','3,75'],g:()=>[D(11,999,1),D(101,999,2)]}]},
+odejmowanie:{n:'Odejmowanie',s:'−',c:'#d4621a',v:[
+ {n:'Bez pożyczania',r:'Większa liczba na górze. Odejmuję od prawej strony.',ex:['897','453'],g:()=>{const [a,b]=noCarry();return [''+(+a+ +b),b]}},
+ {n:'Z pożyczaniem',r:'Gdy cyfra na górze jest za mała, pożyczam 1 z kolumny po lewej. Ta 1 to 10 w mojej kolumnie.',ex:['623','258'],g:()=>{let a,b;do{a=''+R(500,999);b=''+R(150,499)}while(+a[2]>=+b[2]);return[a,b]}},
+ {n:'Pożyczanie przez zero',r:'Od zera nie da się pożyczyć. Idę dalej w lewo, aż znajdę cyfrę większą od zera.',ex:['500','237'],g:()=>[''+R(3,9)+'00',''+R(111,289)]},
+ {n:'Różna liczba cyfr',r:'Równam do prawej. Tam, gdzie na dole nic nie ma, przepisuję (chyba że pożyczyłem).',ex:['1205','48'],g:()=>[''+R(1000,9999),''+R(12,99)]},
+ {n:'Z przecinkiem',r:'Przecinek pod przecinkiem, brakujące miejsca to zera.',ex:['15,4','7,86'],g:()=>[D(101,999,1),D(101,999,2)]}]},
+mnozenie:{n:'Mnożenie',s:'·',c:'#3859d6',v:[
+ {n:'Przez 1 cyfrę (łatwe)',r:'Mnożę dolną cyfrę przez każdą górną, od prawej.',ex:['213','3'],g:()=>[digs(3,i=>R(1,3)),''+R(2,3)]},
+ {n:'Przez 1 cyfrę z przenoszeniem',r:'Najpierw MNOŻĘ, dopiero potem DODAJĘ to, co przeniosłem.',ex:['247','6'],g:()=>[''+R(123,987),''+R(3,9)]},
+ {n:'Z zerem w środku',r:'0 razy cokolwiek to 0, ale nie zapomnij dodać przeniesionej liczby!',ex:['405','7'],g:()=>[R(1,9)+'0'+R(2,9),''+R(3,9)]},
+ {n:'Przez dwie cyfry',r:'Dwa wiersze: drugi przesuwam o jedno miejsce w lewo. Na końcu dodaję.',ex:['34','26'],g:()=>[''+R(23,98),''+R(23,98)]},
+ {n:'Przez trzy cyfry',r:'Trzy cyfry to trzy wiersze. Gdy w środku jest 0, pomijam wiersz i przesuwam o dwa.',ex:['213','304'],g:()=>[''+R(112,499),''+R(1,4)+R(0,4)+R(2,5)]},
+ {n:'Zera na końcu',r:'Odkładam zera na bok, mnożę, a potem dopisuję wszystkie zera.',ex:['340','20'],g:()=>[''+R(12,99)+'0',''+R(2,9)+(R(0,1)?'0':'00')],f:mulZeros},
+ {n:'Przez 0 i przez 1',rules:true,r:'Przez 0 wynik to zawsze 0. Przez 1 liczba się nie zmienia.',steps:[['358 · 0 = ?','Mnożenie przez 0 to „zero grup po 358”. Nic tam nie ma.'],['358 · 0 = 0','Każda liczba razy 0 daje 0.'],['358 · 1 = ?','Mnożenie przez 1 to jedna grupa po 358.'],['358 · 1 = 358','Każda liczba razy 1 zostaje taka sama.']],q:()=>{const a=R(12,9999),b=R(0,1);return[`${a} · ${b}`,String(a*b)]}},
+ {n:'Przez 10, 100, 1000',rules:true,r:'Ile zer ma 10, 100, 1000, tyle zer dopisuję (dla liczb bez przecinka).',steps:[['47 · 10','10 ma jedno zero.'],['47 · 10 = 470','Dopisuję jedno zero.'],['47 · 100 = 4700','100 ma dwa zera, więc dopisuję dwa.'],['3,25 · 10 = 32,5','Przy przecinku: przesuwam przecinek w PRAWO o 1 miejsce.'],['3,25 · 100 = 325','O 2 miejsca, bo 100 ma dwa zera.'],['3,25 · 1000 = 3250','Gdy zabraknie cyfr, dopisuję zera.']],q:()=>{const a=R(12,999),b=10**R(1,3);return[`${a} · ${b}`,String(a*b)]}},
+ {n:'Przecinek · liczba całkowita',r:'Mnożę tak, jakby przecinka nie było. Na końcu liczę miejsca po przecinku.',ex:['3,4','6'],g:()=>[D(12,99,1),''+R(3,9)]},
+ {n:'Dwa przecinki',k:5,r:'Liczę cyfry po przecinku w OBU liczbach i tyle samo daję w wyniku.',ex:['2,5','1,3'],g:()=>[D(12,59,1),D(11,49,1)]}]},
+dzielenie:{n:'Dzielenie',s:':',c:'#b02f7c',v:[
+ {n:'Przez 1 cyfrę',r:'Cztery ruchy w kółko: PODZIEL → POMNÓŻ → ODEJMIJ → SPISZ. Dzielę od LEWEJ!',ex:['936','3'],g:()=>{const b=R(2,4);return[''+b*R(112,249),''+b]}},
+ {n:'Pierwsza cyfra za mała',r:'Jeśli pierwsza cyfra jest mniejsza od dzielnika, biorę od razu dwie.',ex:['245','5'],g:()=>{const b=R(4,9);let a;do{a=''+b*R(23,99)}while(+a[0]>=b);return[a,''+b]}},
+ {n:'Zero w wyniku',r:'Gdy liczba się nie mieści, piszę w wyniku 0 i spisuję następną cyfrę.',ex:['618','3'],g:()=>{const b=R(2,8);return[''+b*(R(1,9)*100+R(1,9)),''+b]}},
+ {n:'Zero na końcu',r:'Nie zapomnij o ostatnim zerze w wyniku!',ex:['840','7'],g:()=>{const b=R(3,9);return[''+b*R(12,99)*10,''+b]}},
+ {n:'Z resztą',r:'Reszta musi być ZAWSZE mniejsza od liczby, przez którą dzielę.',ex:['475','4'],g:()=>{const b=R(3,9);return[''+(b*R(34,110)+R(1,b-1)),''+b]}},
+ {n:'Przez 10, 100',rules:true,r:'Dzielenie przez 10 i 100: skreślam zera albo przesuwam przecinek w LEWO.',steps:[['4500 : 10 = 450','Jedno zero w 10, więc skreślam jedno zero.'],['4500 : 100 = 45','Dwa zera, więc skreślam dwa.'],['37 : 10 = 3,7','Nie ma zer do skreślenia: przesuwam przecinek w lewo o 1.'],['37 : 100 = 0,37','O dwa miejsca. Z przodu dopisuję 0.']],q:()=>{const b=10**R(1,2),a=R(2,99)*b;return[`${a} : ${b}`,String(a/b)]}},
+ {n:'Zero i jeden',rules:true,r:'Przez zero NIGDY nie dzielimy.',steps:[['0 : 8 = 0','Nie mam nic do podziału, więc każdy dostaje 0.'],['25 : 1 = 25','Dzielę na jedną osobę: dostaje wszystko.'],['25 : 25 = 1','Liczba podzielona przez samą siebie to 1.'],['8 : 0 = ✘','Nie da się podzielić na zero grup. Tego działania nie wykonujemy.']],q:()=>{const a=R(2,99),t=R(0,2);return t===0?[`0 : ${a}`,'0']:t===1?[`${a} : 1`,''+a]:[`${a} : ${a}`,'1']}},
+ {n:'Przez 2 cyfry',k:'+',r:'Te same cztery ruchy. Pomaga zapisać sobie z boku wielokrotności dzielnika.',ex:['384','12'],g:()=>{const b=R(11,25);return[''+b*R(12,45),''+b]}},
+ {n:'Liczba z przecinkiem',k:5,r:'Gdy mijam przecinek w dzielonej liczbie, stawiam go też w wyniku.',ex:['7,5','3'],g:()=>{const b=R(2,8);return[fmt(b*R(11,99),1),''+b]}},
+ {n:'Przez liczbę z przecinkiem',k:5,r:'Najpierw przesuwam przecinek w OBU liczbach, aż dzielnik będzie całkowity.',ex:['7,5','2,5'],g:()=>{const b=R(12,49);return[fmt(b*R(2,9),1),fmt(b,1)]}}]}
+};
+const run={dodawanie:x=>add(x),odejmowanie:x=>sub(...x),mnozenie:(x,v)=>(v.f||mul)(...x),dzielenie:x=>div(...x)};
+let op='dodawanie',vi=0,step=0,S=null,task=null,view='op',stars=0;
+try{stars=+localStorage.getItem('stars')||0}catch(e){}
+
+function menu(){
+ $('#nav').innerHTML=Object.entries(OPS).map(([k,o])=>`<button data-op="${k}" style="--c:${o.c}" aria-pressed="${view==='op'&&k===op}"><i>${o.s}</i>${o.n}</button>`).join('');
+ $('#more').innerHTML=[['triki','💡 Triki'],['tabliczka','Tabliczka mnożenia'],['korepetytor','Dla korepetytora']].map(([k,n])=>`<button data-view="${k}" aria-pressed="${view===k}">${n}</button>`).join('');
+ document.documentElement.style.setProperty('--a',view==='op'?OPS[op].c:'#3859d6');
+}
+function lesson(){
+ const o=OPS[op],v=o.v[vi];
+ $('#main').innerHTML=`<div class="chips">${o.v.map((x,i)=>`<button data-v="${i}" aria-pressed="${i===vi}">${x.n}${x.k?' ★':''}</button>`).join('')}</div>
+ <section class="card"><h2>${v.n}${v.k?`<span class="badge">${v.k===5?'★ materiał z klasy 5':'★ dla chętnych'}</span>`:''}</h2><p class="rule">${v.r}</p></section>
+ <section class="card stage"><div class="bar"><span id="bar"></span></div><div class="scroll" id="board"></div><span class="tag" id="tag"></span><p class="say" id="say" aria-live="polite"></p>
+ <div class="ctr"><button id="back">← Wstecz</button><button class="big" id="next">Dalej →</button><button id="speak">🔊 Przeczytaj</button><button id="reset">↺ Od nowa</button></div></section>
+ ${v.rules?'':`<section class="card"><h3>Twoje liczby</h3><div class="row">${v.ex.map((x,i)=>`<input class="own" inputmode="decimal" aria-label="Liczba ${i+1}" value="${x}">`).join(`<b>${o.s}</b>`)}<button id="own">Pokaż krok po kroku</button></div><p class="msg" id="ownmsg"></p></section>`}
+ <section class="card"><h3>Teraz Ty! <span class="badge" id="stars">⭐ ${stars}</span></h3><p>Przepisz do zeszytu w kratkę, policz i wpisz wynik.</p><div class="task" id="task"></div>
+ <div class="row"><input id="ans" inputmode="decimal" placeholder="wynik" aria-label="Twój wynik">${op==='dzielenie'&&!v.rules?'<input id="rem" inputmode="numeric" placeholder="reszta" aria-label="Reszta">':''}<button id="check" class="big">Sprawdź</button><button id="new">Inne zadanie</button>${v.rules?'':'<button id="help">Pomóż mi</button>'}</div><p class="msg" id="msg" aria-live="polite"></p></section>`;
+ load(v.ex);newTask();
+}
+function load(ex){
+ const v=OPS[op].v[vi];
+ if(v.rules){S={steps:v.steps.map(([e,say])=>({expr:e,say,tag:'Zasada'}))}}else S=run[op](ex,v);
+ step=0;draw();
+}
+function draw(){
+ const st=S.steps,cur=st[step];
+ if(cur.expr)$('#board').innerHTML=`<div class="expr">${cur.expr}</div>`;
+ else{
+  const cells={},lines=[],struck=new Set();let r0=99,r1=-99,c0=99,c1=-99;
+  st.forEach((s,i)=>{for(const c of s.add){r0=Math.min(r0,c.r);r1=Math.max(r1,c.r);c0=Math.min(c0,c.c);c1=Math.max(c1,c.c);if(i<=step)cells[c.r+','+c.c]={...cells[c.r+','+c.c],...c,isNew:i===step}}
+   if(i<=step){lines.push(...s.lines);s.strike.forEach(k=>struck.add(k+''))}});
+  const hl=new Set(cur.hl);let h='';
+  for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){
+   const x=cells[r+','+c],cl=['cell'];
+   if(x){if(x.small)cl.push('sm');if(x.ghost)cl.push('ghost');if(x.op)cl.push('op');if(x.isNew&&x.t!=='')cl.push('new')}
+   if(hl.has(c))cl.push('hl');if(struck.has(r+','+c))cl.push('st');
+   if(lines.some(l=>l.r===r&&c>=l.c1&&c<=l.c2))cl.push('ln');
+   h+=`<div class="${cl.join(' ')}">${x?x.t:''}${x&&x.comma?'<span class="cm">,</span>':''}</div>`;
+  }
+  $('#board').innerHTML=`<div class="grid" style="grid-template-columns:repeat(${c1-c0+1},var(--s))">${h}</div>`;
+ }
+ $('#say').textContent=cur.say;$('#tag').textContent=(cur.tag||'Krok')+' · '+(step+1)+'/'+st.length;
+ $('#bar').style.width=(step+1)/st.length*100+'%';$('#back').disabled=!step;$('#next').disabled=step===st.length-1;
+}
+function newTask(){
+ const v=OPS[op].v[vi];
+ if(v.rules){const [q,a]=v.q();task={q,a:a,rem:0}}
+ else{let x=v.g();if(op==='odejmowanie'&&parse(x[0]).v/10**parse(x[0]).dec<parse(x[1]).v/10**parse(x[1]).dec)x.reverse();const s=run[op](x,v);task={q:x.join(` ${OPS[op].s} `),a:s.answer,rem:s.rem||0,x}}
+ $('#task').textContent=task.q+' =';$('#ans').value='';if($('#rem'))$('#rem').value='';$('#msg').textContent='';task.done=false;
+}
+const val=s=>{s=s.replace(/\s/g,'').replace(',','.');return s===''?NaN:Number(s)};
+function check(){
+ if(isNaN(val($('#ans').value))){$('#msg').textContent='Wpisz najpierw swój wynik.';return}
+ const ok=val($('#ans').value)===val(task.a)&&(!$('#rem')||(val($('#rem').value)||0)===task.rem);
+ if(ok){if(!task.done){stars++;task.done=true;try{localStorage.setItem('stars',stars)}catch(e){}}$('#stars').textContent='⭐ '+stars;$('#msg').textContent='Brawo! Dobrze policzone 🎉'}
+ else $('#msg').textContent='Jeszcze nie. Sprawdź po jednej kolumnie. Próbujesz, i to się liczy!';
+}
+function own(){
+ const x=[...document.querySelectorAll('.own')].map(i=>i.value.trim()),bad=m=>$('#ownmsg').textContent=m;
+ if(!x.every(parse))return bad('Wpisz liczby nieujemne: do 6 cyfr i do 3 miejsc po przecinku.');
+ const v=OPS[op].v[vi];
+ if(op==='mnozenie'&&String(parse(x[1]).v).length>4)return bad('Druga liczba może mieć najwyżej 4 cyfry.');
+ const s=run[op](x,v);
+ if(!s)return bad(op==='odejmowanie'?'Pierwsza liczba musi być większa lub równa drugiej.':'Tych liczb tu nie podzielę: nie dziel przez 0, dzielnik do 99, a liczby z przecinkiem muszą dzielić się równo.');
+ bad('');S=s;step=0;draw();$('#board').scrollIntoView({block:'center',behavior:'smooth'});
+}
+const TRIKI=[
+['✋ Mnożenie przez 9 na palcach','Rozłóż 10 palców. Zegnij ten, którego numer mnożysz. Palce po lewej to dziesiątki, po prawej jedności.','9 · 4: zginam 4. palec → 3 i 6 → 36'],
+['Razy 5','Pomnóż przez 10 i weź połowę.','48 · 5 = 480 : 2 = 240'],
+['Razy 4','Podwój i jeszcze raz podwój.','35 · 4 = 70 · 2 = 140'],
+['Razy 11 (dwie cyfry)','Rozsuń cyfry i wstaw w środek ich sumę. Gdy suma to 10 lub więcej, dodaj 1 do pierwszej cyfry.','36 · 11 → 3 (3+6) 6 = 396'],
+['Dodawanie z „prawie okrągłą”','Dodaj okrągłą liczbę, potem odejmij nadwyżkę.','256 + 99 = 256 + 100 − 1 = 355'],
+['Szukaj dziesiątek','W długiej kolumnie łącz pary dające 10: 1+9, 2+8, 3+7, 4+6, 5+5.','7 + 4 + 3 = 10 + 4 = 14'],
+['Czy się podzieli?','Przez 2: ostatnia cyfra parzysta. Przez 5: kończy się na 0 lub 5. Przez 10: na 0. Przez 3 lub 9: suma cyfr dzieli się przez 3 lub 9.','471 → 4+7+1 = 12 → dzieli się przez 3'],
+['Oszacuj wynik','Zanim policzysz, zaokrąglij. Jeśli wynik wyjdzie bardzo inny, poszukaj błędu.','398 · 5 ≈ 400 · 5 = 2000'],
+['Sprawdź działaniem odwrotnym','Odejmowanie sprawdzisz dodawaniem, a dzielenie mnożeniem (plus reszta).','118 · 4 + 3 = 475'],
+['Rymowanka na dzielenie','Cztery ruchy: Podziel, Pomnóż, Odejmij, Spisz. Powieś tę kartkę nad biurkiem.','P → P → O → S → od nowa']];
+const PARENT=[
+['Krótkie bloki','10–15 minut pracy, potem 2–3 minuty ruchu. Lepiej skończyć, zanim dziecko się zmęczy.'],
+['Jeden typ naraz','Nie mieszaj wariantów, dopóki 3–4 zadania z jednego nie wychodzą samodzielnie.'],
+['Kratka i kolory','Jedna cyfra w jednej kratce. Kolumny jedności, dziesiątek i setek można podkreślić kolorami.'],
+['Dziecko mówi na głos','Niech samo opowiada każdy krok. Od razu słychać, gdzie się gubi.'],
+['Tabliczka mnożenia','Bez niej mnożenie i dzielenie są bardzo trudne. Na czas nauki metody pozwól korzystać ze ściągi.'],
+['Chwal konkret','Na przykład: „Świetnie, że przecinki są równo”. To buduje odwagę bardziej niż samo „dobrze”.'],
+['Gdy trudności się utrzymują','Warto zasugerować rodzicom konsultację w poradni psychologiczno-pedagogicznej (np. pod kątem dyskalkulii lub uwagi).']];
+function page(){
+ if(view==='op')return lesson();
+ if(view==='triki')$('#main').innerHTML=`<h2 style="margin-top:20px">Triki</h2><div class="tips">${TRIKI.map(([h,p,e])=>`<div class="card"><h3>${h}</h3><p>${p}</p><p class="ex">${e}</p></div>`).join('')}</div>`;
+ else if(view==='korepetytor')$('#main').innerHTML=`<h2 style="margin-top:20px">Wskazówki na lekcję</h2><div class="tips">${PARENT.map(([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`;
+ else{let h='';for(let r=0;r<=10;r++){h+='<tr>';for(let c=0;c<=10;c++)h+=`<td data-r="${r}" data-c="${c}" class="${!r||!c?'h':''}">${!r&&!c?'·':!r?c:!c?r:r*c}</td>`;h+='</tr>'}
+  $('#main').innerHTML=`<section class="card" style="margin-top:20px"><h2>Tabliczka mnożenia</h2><p id="tm">Kliknij wynik, aby zobaczyć jego wiersz i kolumnę.</p><div class="scroll"><table>${h}</table></div></section>`}
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,td');if(!t)return;const d=t.dataset;
+ if(d.op){op=d.op;vi=0;view='op';location.hash=op;menu();page()}
+ else if(d.view){view=d.view;location.hash=view;menu();page()}
+ else if(d.v){vi=+d.v;lesson()}
+ else if(t.id==='next'){step++;draw()}else if(t.id==='back'){step--;draw()}else if(t.id==='reset'){step=0;draw()}
+ else if(t.id==='speak'){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(S.steps[step].say.replace(/·/g,' razy ').replace(/ : /g,' podzielić przez ').replace(/−/g,' minus '));u.lang='pl-PL';u.rate=.9;speechSynthesis.speak(u)}catch(err){}}
+ else if(t.id==='check')check();else if(t.id==='new')newTask();else if(t.id==='own')own();
+ else if(t.id==='help'){S=run[op](task.x,OPS[op].v[vi]);step=0;draw();$('#board').scrollIntoView({block:'center',behavior:'smooth'})}
+ else if(d.r&&+d.r&&+d.c){document.querySelectorAll('td').forEach(x=>x.classList.toggle('on',(x.dataset.r===d.r&&+x.dataset.c<=+d.c)||(x.dataset.c===d.c&&+x.dataset.r<=+d.r)));$('#tm').textContent=`${d.r} · ${d.c} = ${d.r*d.c}   oraz   ${d.r*d.c} : ${d.r} = ${d.c}`}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id&&['ans','rem'].includes(e.target.id))return check();if(view!=='op'||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'&&step<S.steps.length-1){step++;draw()}if(e.key==='ArrowLeft'&&step>0){step--;draw()}});
+function route(){const h=location.hash.slice(1);if(OPS[h]){if(view==='op'&&op===h&&S)return;op=h;vi=0;view='op'}else if(['triki','tabliczka','korepetytor'].includes(h)){if(view===h)return;view=h}menu();page()}
+addEventListener('hashchange',route);
+function start(d){if(d&&d.op){({op,vi,view}=d);menu();page();if(view==='op'&&d.step){step=Math.min(d.step,S.steps.length-1);draw()}}else{route();if(!S&&view==='op'){menu();page()}}}
+window.claude?.hot?.snapshot?.(()=>({op,vi,view,step}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+</script>
+</body>
+</html>
